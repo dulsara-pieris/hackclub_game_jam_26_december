@@ -528,6 +528,7 @@ animation = &"jump"
 autoplay = "idle"
 
 [node name="cloth" type="AnimatedSprite2D" parent="." unique_id=763436795]
+position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_3xyif")
 animation = &"jump"
 autoplay = "idle"

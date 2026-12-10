@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var buy: AudioStreamPlayer = $buy
+
 const SPEED = 100
 const JUMP_VELOCITY = -200.0
 const COYOTE_TIME = 0.12
@@ -65,6 +67,14 @@ func _physics_process(delta: float) -> void:
 		_play_anim("idle")
 
 	was_on_floor = is_on_floor()
+	if Input.is_action_just_pressed("buy"):
+		if Global.coins > 10 or Global.coins == 10:
+			Global.coins -= 10
+			Global.jump_power += 1
+			buy.play()
+		else:
+			print("oops.. sorry cannot buy")
+
 	move_and_slide()
 
 func _play_anim(anim_name: String) -> void:
